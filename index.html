@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Lab - コード実行 & 構造解析</title>
+
+    <!-- CodeMirror CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/monokai.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="header-content">
+            <h1>🧪 JavaScript Lab</h1>
+            <div class="header-controls">
+                <select id="snippetSelect" class="snippet-select">
+                    <option value="">コード例を選択...</option>
+                    <option value="hello">Hello World</option>
+                    <option value="semicolon">セミコロン問題</option>
+                    <option value="array">配列操作</option>
+                    <option value="function">関数定義</option>
+                </select>
+                <button id="runBtn" class="btn btn-primary">▶ 実行</button>
+                <button id="clearBtn" class="btn btn-secondary">🗑 クリア</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="main-container">
+        <!-- 左側: コードエディタ -->
+        <section class="editor-panel">
+            <div class="panel-header">
+                <h2>📝 コードエディタ</h2>
+            </div>
+            <div class="panel-content">
+                <textarea id="codeEditor">// JavaScriptコードを入力してください
+console.log('Hello, JavaScript Lab!');
+
+// セミコロンなしでも動作します
+alert('Welcome')
+
+// 配列の操作
+[1, 2, 3].forEach(num => console.log(num));</textarea>
+            </div>
+        </section>
+
+        <!-- 右側: 上下分割 -->
+        <div class="right-panel">
+            <!-- 実行結果 -->
+            <section class="output-panel">
+                <div class="panel-header">
+                    <h2>📺 実行結果</h2>
+                    <button id="clearOutputBtn" class="btn-mini">クリア</button>
+                </div>
+                <div class="panel-content">
+                    <div id="output" class="output-content"></div>
+                </div>
+            </section>
+
+            <!-- 構造解析 -->
+            <section class="analysis-panel">
+                <div class="panel-header">
+                    <h2>🔍 コード構造解析</h2>
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="structure">Structure</button>
+                        <button class="tab-btn" data-tab="ast">AST</button>
+                        <button class="tab-btn" data-tab="semicolon">Semicolon</button>
+                    </div>
+                </div>
+                <div class="panel-content">
+                    <div id="analysisOutput" class="analysis-content">
+                        <p class="info-text">コードを実行すると、構造解析が表示されます</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <p>Made with ❤️ for JavaScript learners | Powered by CodeMirror & Acorn</p>
+    </footer>
+
+    <!-- CodeMirror JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+
+    <!-- Acorn Parser -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/acorn/8.11.3/acorn.min.js"></script>
+
+    <!-- Custom Scripts -->
+    <script src="js/editor.js"></script>
+    <script src="js/executor.js"></script>
+    <script src="js/analyzer.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
